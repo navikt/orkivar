@@ -1,13 +1,55 @@
 package dab.poao.nav.no
 
 import dab.poao.nav.no.pdfgenClient.vaskStringForUgyldigeTegn
+import dab.poao.nav.no.pdfgenClient.sanitizeForPdfText
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.shouldBe
 
 class IsCharacterSupportedTest: StringSpec({
 
-    "Skal ikke vaske bort japanske tegn" {
+    "Skal ikke vaske bort japansk hiragana" {
       "heiら".vaskStringForUgyldigeTegn() shouldBe "heiら"
+    }
+
+    "Skal vaske bort kinesiske tegn" {
+        "før诶简etter".vaskStringForUgyldigeTegn() shouldBe "føretter"
+    }
+
+    "Skal vaske bort delte kinesiske tegn og japansk kanji" {
+        "体中文 繁體 日本語".vaskStringForUgyldigeTegn() shouldBe "  "
+    }
+
+    "Skal vaske bort kinesiske tegn utenfor BMP uten å skade andre tegn" {
+        "før\uD840\uDC87😃etter".vaskStringForUgyldigeTegn() shouldBe "før😃etter"
+    }
+
+    "Skal bruke erstatning en gang per kinesisk kodepunkt" {
+        "诶\uD840\uDC87中".sanitizeForPdfText("?") shouldBe "???"
+    }
+
+    "Skal vaske bort grensene i CJK-intervallene og kompatibilitetstegn" {
+        val codePoints = listOf(
+            0x3400, 0x4DBF, 0x4E00, 0x9FFF, 0xF900, 0xFAFF,
+            0x20000, 0x2F800, 0x2FA1F, 0x30000, 0x3FFFF,
+        )
+        codePoints.forEach { codePoint ->
+            val character = String(Character.toChars(codePoint))
+
+            "før${character}etter".vaskStringForUgyldigeTegn() shouldBe "føretter"
+        }
+    }
+
+    "Skal beholde tegn rett utenfor CJK-intervallene" {
+        val codePoints = listOf(0x33FF, 0x4DC0, 0x4DFF, 0xA000, 0xFB00, 0x1FFFF, 0x40000)
+        val text = codePoints.joinToString("") { String(Character.toChars(it)) }
+
+        text.vaskStringForUgyldigeTegn() shouldBe text
+    }
+
+    "Skal bevare andre skriftsystemer og symboler" {
+        val text = "Æøå ら カ မြန်မာ हिन्दी বাংলা ગુજરાતી ♡ ➢ 😃\n\t"
+
+        text.vaskStringForUgyldigeTegn() shouldBe text
     }
 
     "Skal ikke vaske bort ugyldig Downwards Arrow from Bar (U+21A7)" {

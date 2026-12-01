@@ -108,6 +108,12 @@ fun String.sanitizeForPdfText(replacement: String = ""): String {
    return result.toString()
 }
 
+private fun isCjkIdeograph(codePoint: Int): Boolean =
+    codePoint in 0x3400..0x4DBF ||
+        codePoint in 0x4E00..0x9FFF ||
+        codePoint in 0xF900..0xFAFF ||
+        codePoint in 0x20000..0x3FFFF
+
 private fun isValidPdfTextCodePoint(codePoint: Int): Boolean {
    return when {
        codePoint == 0x000A ||
@@ -125,6 +131,8 @@ private fun isValidPdfTextCodePoint(codePoint: Int): Boolean {
        codePoint in 0xE000..0xF8FF ||
            codePoint in 0xF0000..0xFFFFD ||
            codePoint in 0x100000..0x10FFFD -> false
+
+       isCjkIdeograph(codePoint) -> false
 
        else -> true
    }
