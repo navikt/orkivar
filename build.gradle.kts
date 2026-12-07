@@ -1,5 +1,5 @@
 val ktor_version = "3.6.2"
-val kotlin_version = "2.4.21"
+val kotlin_version = "2.5.0"
 val logback_version = "1.6.8"
 val logstash_encoder_version = "9.0"
 val tokensupport_version = "6.0.14"
@@ -16,9 +16,9 @@ val prometeus_version = "1.18.0"
 val netty_version = "4.2.13.Final"
 
 plugins {
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
     id("io.ktor.plugin") version "3.6.2"
-    id("org.jetbrains.kotlin.plugin.serialization") version "2.4.21"
+    id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0"
 }
 
 tasks.test {
