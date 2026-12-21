@@ -1,23 +1,23 @@
-val ktor_version = "3.6.2"
+val ktor_version = "3.6.3"
 val kotlin_version = "2.5.0"
-val logback_version = "1.6.8"
+val logback_version = "1.6.10"
 val logstash_encoder_version = "9.0"
 val tokensupport_version = "6.0.14"
-val mockoauth_version = "8.0.1"
+val mockoauth_version = "8.1.0"
 val dab_common_version = "2026.11.03-09.22.cb2db26aaf5b"
 val hikaricp_version = "7.1.0"
 val embedded_postgres_version = "2.2.3"
 val postgres_driver_version = "42.7.15"
-val flyway_version = "13.14.0"
+val flyway_version = "13.15.0"
 val embeddedPostgresBinaries_version = "18.6.0"
-val exposed_version = "1.6.1"
+val exposed_version = "1.6.2"
 val kotest_version = "6.2.7"
-val prometeus_version = "1.18.0"
+val prometeus_version = "1.18.1"
 val netty_version = "4.2.13.Final"
 
 plugins {
     kotlin("jvm") version "2.5.0"
-    id("io.ktor.plugin") version "3.6.2"
+    id("io.ktor.plugin") version "3.6.3"
     id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0"
 }
 
@@ -50,8 +50,8 @@ repositories {
 }
 
 dependencies {
-    implementation(platform("com.fasterxml.jackson:jackson-bom:2.23.0"))
-    implementation(platform("tools.jackson:jackson-bom:3.3.0"))
+    implementation(platform("com.fasterxml.jackson:jackson-bom:2.23.1"))
+    implementation(platform("tools.jackson:jackson-bom:3.3.1"))
     implementation("io.ktor:ktor-server-core-jvm:$ktor_version")
     implementation("io.ktor:ktor-server-metrics-micrometer:$ktor_version")
     implementation("io.ktor:ktor-server-call-logging-jvm:$ktor_version")
