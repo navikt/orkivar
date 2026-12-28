@@ -11,7 +11,7 @@ val postgres_driver_version = "42.7.15"
 val flyway_version = "13.15.0"
 val embeddedPostgresBinaries_version = "18.6.0"
 val exposed_version = "1.6.2"
-val kotest_version = "6.2.7"
+val kotest_version = "6.3.0"
 val prometeus_version = "1.18.1"
 val netty_version = "4.2.13.Final"
 
